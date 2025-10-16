@@ -1,0 +1,1 @@
+namespace SmartMealPlannerPro.WinUI; public partial class App : MauiWinUIApplication { public App(){ InitializeComponent(); } protected override MauiApp CreateMauiApp()=>SmartMealPlannerPro.MauiProgram.CreateMauiApp(); }

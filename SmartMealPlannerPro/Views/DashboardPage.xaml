@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SmartMealPlannerPro.Views.DashboardPage">
+  <VerticalStackLayout Padding="16" Spacing="10"><Label Text="Dashboard" FontSize="22" FontAttributes="Bold"/><Label x:Name="Summary"/><Button Text="Pantry" Clicked="OnPantry"/></VerticalStackLayout>
+</ContentPage>

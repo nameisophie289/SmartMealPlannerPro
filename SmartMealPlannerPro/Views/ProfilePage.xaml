@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SmartMealPlannerPro.Views.ProfilePage">
+  
+  <ScrollView><VerticalStackLayout Padding="16" Spacing="10">
+    <Label Text="Profile" FontSize="22" FontAttributes="Bold"/>
+    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+      <Label Text="Age" Grid.Row="0"/><Entry x:Name="Age" Grid.Row="0" Grid.Column="1" Keyboard="Numeric"/>
+      <Label Text="Height (cm)" Grid.Row="1"/><Entry x:Name="H" Grid.Row="1" Grid.Column="1" Keyboard="Numeric"/>
+      <Label Text="Weight (kg)" Grid.Row="2"/><Entry x:Name="W" Grid.Row="2" Grid.Column="1" Keyboard="Numeric"/>
+      <Label Text="Gender" Grid.Row="3"/><Picker x:Name="G" Grid.Row="3" Grid.Column="1"><Picker.Items><x:String>Male</x:String><x:String>Female</x:String></Picker.Items></Picker>
+      <Label Text="Goal" Grid.Row="4"/><Picker x:Name="Goal" Grid.Row="4" Grid.Column="1"><Picker.Items><x:String>Normal</x:String><x:String>LoseWeight</x:String><x:String>GainWeight</x:String></Picker.Items></Picker>
+      <Label Text="Gym?" Grid.Row="5"/><Switch x:Name="Gym" Grid.Row="5" Grid.Column="1"/>
+    </Grid>
+    <Label x:Name="Bmi"/><Label x:Name="Target"/>
+    <Button Text="Save" Clicked="OnSave"/>
+  </VerticalStackLayout></ScrollView>
+
+</ContentPage>
