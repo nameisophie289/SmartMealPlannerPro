@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using MealPlanner.WinForms.Domain;
@@ -8,13 +9,15 @@ namespace MealPlanner.WinForms.UI
     public class CalendarViewForm : Form
     {
         private WeeklyPlan plan;
-        private TableLayoutPanel table = new(){ Dock = DockStyle.Fill, ColumnCount = 7, RowCount = 1 };
+        private TableLayoutPanel table = new(){ Dock = DockStyle.Fill, ColumnCount = 7, RowCount = 1, BackColor = Color.FromArgb(245, 245, 250), Padding = new Padding(10), CellBorderStyle = TableLayoutPanelCellBorderStyle.Single };
 
         public CalendarViewForm(WeeklyPlan plan)
         {
             this.plan = plan;
-            Text = "Calendar - Drag & Drop meals between days";
-            Width = 1200; Height = 600;
+            Text = "📅 Calendar View - Drag & Drop Meals";
+            Width = 1300; Height = 700;
+            BackColor = Color.FromArgb(245, 245, 250);
+            StartPosition = FormStartPosition.CenterScreen;
             for (int i=0;i<7;i++) table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f/7f));
             Controls.Add(table);
             Load += (_,__) => Build();
@@ -23,11 +26,38 @@ namespace MealPlanner.WinForms.UI
         private void Build()
         {
             table.Controls.Clear();
+            var colors = new[] { 
+                Color.FromArgb(231, 76, 60),   // Red
+                Color.FromArgb(230, 126, 34),  // Orange
+                Color.FromArgb(241, 196, 15),  // Yellow
+                Color.FromArgb(46, 204, 113),  // Green
+                Color.FromArgb(52, 152, 219),  // Blue
+                Color.FromArgb(155, 89, 182),  // Purple
+                Color.FromArgb(52, 73, 94)     // Dark Gray
+            };
+            int colorIndex = 0;
             foreach (var d in plan.Days)
             {
-                var panel = new Panel{ Dock = DockStyle.Fill, Padding = new Padding(6) };
-                var lbl = new Label{ Text = d.Date.ToString("ddd\ndd/MM"), Dock = DockStyle.Top, AutoSize = true, TextAlign = System.Drawing.ContentAlignment.MiddleCenter };
-                var list = new ListBox{ Dock = DockStyle.Fill, AllowDrop = true };
+                var panel = new Panel{ Dock = DockStyle.Fill, Padding = new Padding(6), BackColor = Color.White };
+                var lbl = new Label{ 
+                    Text = d.Date.ToString("ddd\ndd/MM"), 
+                    Dock = DockStyle.Top, 
+                    AutoSize = false, 
+                    Height = 55,
+                    TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
+                    Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+                    BackColor = colors[colorIndex++ % colors.Length],
+                    ForeColor = Color.White,
+                    Padding = new Padding(5)
+                };
+                var list = new ListBox{ 
+                    Dock = DockStyle.Fill, 
+                    AllowDrop = true,
+                    Font = new Font("Segoe UI", 9.5F),
+                    BorderStyle = BorderStyle.None,
+                    BackColor = Color.White,
+                    ItemHeight = 26
+                };
                 list.Tag = d;
                 foreach (var m in d.Meals) list.Items.Add(m.Name);
 
