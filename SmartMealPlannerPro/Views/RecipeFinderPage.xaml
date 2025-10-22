@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="SmartMealPlannerPro.Views.RecipeFinderPage">
-  <Grid RowDefinitions="Auto,*"><HorizontalStackLayout Padding="10" Spacing="10"><Picker x:Name="Diet"><Picker.Items><x:String>Any</x:String><x:String>Vegetarian</x:String><x:String>Vegan</x:String></Picker.Items></Picker><Slider x:Name="Miss" Minimum="0" Maximum="5" Value="1" WidthRequest="160"/><Button Text="Find" Clicked="OnFind"/></HorizontalStackLayout><CollectionView x:Name="Results" Grid.Row="1"/></Grid>
-</ContentPage>
