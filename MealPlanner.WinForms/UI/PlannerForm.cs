@@ -31,6 +31,7 @@ namespace MealPlanner.WinForms.UI
         {
             Text = "Weekly Meal Planner";
             Width = 1100; Height = 700;
+            MinimumSize = new Size(800, 500);
             BackColor = Color.FromArgb(245, 245, 250);
             StartPosition = FormStartPosition.CenterScreen;
 

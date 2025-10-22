@@ -10,6 +10,7 @@ namespace MealPlanner.WinForms.UI
         {
             Text = "Smart Meal Planner Pro";
             Width = 1200; Height = 800;
+            MinimumSize = new Size(800, 600);
             BackColor = Color.FromArgb(245, 245, 250);
             StartPosition = FormStartPosition.CenterScreen;
 
@@ -33,22 +34,42 @@ namespace MealPlanner.WinForms.UI
             Controls.Add(menu);
             MainMenuStrip = menu;
 
-            // Welcome Panel
-            var welcomePanel = new Panel
+            // Welcome Panel - Responsive Layout
+            var welcomePanel = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 BackColor = Color.FromArgb(245, 245, 250),
-                Padding = new Padding(40)
+                ColumnCount = 3,
+                RowCount = 3,
+                Padding = new Padding(20)
             };
+            
+            // Column setup: 20% - 60% - 20% for centering
+            welcomePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
+            welcomePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60));
+            welcomePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
+            
+            // Row setup: 10% - 80% - 10% for centering
+            welcomePanel.RowStyles.Add(new RowStyle(SizeType.Percent, 10));
+            welcomePanel.RowStyles.Add(new RowStyle(SizeType.Percent, 80));
+            welcomePanel.RowStyles.Add(new RowStyle(SizeType.Percent, 10));
 
-            var contentPanel = new Panel
+            var contentPanel = new TableLayoutPanel
             {
-                Width = 700,
-                Height = 500,
+                Dock = DockStyle.Fill,
                 BackColor = Color.White,
-                Location = new Point((welcomePanel.Width - 700) / 2, 80)
+                ColumnCount = 1,
+                RowCount = 6,
+                Padding = new Padding(40, 30, 40, 30)
             };
-            contentPanel.Anchor = AnchorStyles.None;
+            
+            // Responsive row layout
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize)); // Title
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize)); // Subtitle
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize)); // Version
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 20)); // Spacer
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); // Features
+            contentPanel.RowStyles.Add(new RowStyle(SizeType.AutoSize)); // Button
 
             // Add shadow effect with border
             contentPanel.Paint += (s, e) =>
@@ -64,7 +85,8 @@ namespace MealPlanner.WinForms.UI
                 Font = new Font("Segoe UI", 28F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(52, 73, 94),
                 AutoSize = true,
-                Location = new Point(60, 40)
+                Dock = DockStyle.Top,
+                TextAlign = ContentAlignment.TopLeft
             };
 
             var subtitleLabel = new Label
@@ -73,7 +95,8 @@ namespace MealPlanner.WinForms.UI
                 Font = new Font("Segoe UI", 12F, FontStyle.Regular),
                 ForeColor = Color.FromArgb(127, 140, 141),
                 AutoSize = true,
-                Location = new Point(60, 90)
+                Dock = DockStyle.Top,
+                Padding = new Padding(0, 10, 0, 0)
             };
 
             var versionLabel = new Label
@@ -82,8 +105,11 @@ namespace MealPlanner.WinForms.UI
                 Font = new Font("Segoe UI", 9F, FontStyle.Italic),
                 ForeColor = Color.FromArgb(149, 165, 166),
                 AutoSize = true,
-                Location = new Point(60, 120)
+                Dock = DockStyle.Top,
+                Padding = new Padding(0, 5, 0, 0)
             };
+
+            var spacer = new Label { AutoSize = false, Height = 20 };
 
             var featuresLabel = new Label
             {
@@ -96,7 +122,15 @@ namespace MealPlanner.WinForms.UI
                 Font = new Font("Segoe UI", 11F, FontStyle.Regular),
                 ForeColor = Color.FromArgb(52, 73, 94),
                 AutoSize = true,
-                Location = new Point(80, 170)
+                Dock = DockStyle.Fill,
+                Padding = new Padding(20, 10, 0, 10)
+            };
+
+            var buttonPanel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Height = 60,
+                Padding = new Padding(0, 10, 0, 0)
             };
 
             var getStartedBtn = new Button
@@ -106,22 +140,37 @@ namespace MealPlanner.WinForms.UI
                 BackColor = Color.FromArgb(46, 204, 113),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Width = 300,
                 Height = 50,
-                Location = new Point(200, 390),
-                Cursor = Cursors.Hand
+                Dock = DockStyle.None,
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                Cursor = Cursors.Hand,
+                MinimumSize = new Size(250, 50),
+                MaximumSize = new Size(600, 50)
             };
             getStartedBtn.FlatAppearance.BorderSize = 0;
             getStartedBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(39, 174, 96);
             getStartedBtn.Click += (_,__) => new ProfileForm().ShowDialog();
-
-            contentPanel.Controls.AddRange(new Control[] { titleLabel, subtitleLabel, versionLabel, featuresLabel, getStartedBtn });
-            welcomePanel.Controls.Add(contentPanel);
-            welcomePanel.Resize += (s, e) =>
-            {
-                contentPanel.Location = new Point((welcomePanel.Width - 700) / 2, 80);
+            
+            // Center the button horizontally
+            buttonPanel.Resize += (s, e) => {
+                var panel = s as Panel;
+                if (panel == null || panel.Controls.Count == 0) return;
+                var btn = panel.Controls[0];
+                var btnWidth = Math.Min(600, Math.Max(250, panel.Width - 100));
+                btn.Width = btnWidth;
+                btn.Left = (panel.Width - btnWidth) / 2;
             };
+            
+            buttonPanel.Controls.Add(getStartedBtn);
 
+            contentPanel.Controls.Add(titleLabel, 0, 0);
+            contentPanel.Controls.Add(subtitleLabel, 0, 1);
+            contentPanel.Controls.Add(versionLabel, 0, 2);
+            contentPanel.Controls.Add(spacer, 0, 3);
+            contentPanel.Controls.Add(featuresLabel, 0, 4);
+            contentPanel.Controls.Add(buttonPanel, 0, 5);
+            
+            welcomePanel.Controls.Add(contentPanel, 1, 1);
             Controls.Add(welcomePanel);
         }
     }

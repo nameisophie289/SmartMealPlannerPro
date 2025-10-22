@@ -15,6 +15,7 @@ namespace MealPlanner.WinForms.UI
         {
             Text = "🛒 Shopping List";
             Width = 750; Height = 650;
+            MinimumSize = new Size(500, 400);
             BackColor = Color.FromArgb(245, 245, 250);
             StartPosition = FormStartPosition.CenterScreen;
             btnCopy.FlatAppearance.BorderSize = 0;

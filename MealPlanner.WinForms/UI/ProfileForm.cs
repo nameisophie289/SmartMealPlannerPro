@@ -34,6 +34,7 @@ namespace MealPlanner.WinForms.UI
         {
             Text = "Profile & Nutrition Targets";
             Width = 900; Height = 620;
+            MinimumSize = new Size(700, 500);
             BackColor = Color.FromArgb(245, 245, 250);
             StartPosition = FormStartPosition.CenterScreen;
             btnSave.FlatAppearance.BorderSize = 0;
@@ -41,8 +42,8 @@ namespace MealPlanner.WinForms.UI
             var main = new TableLayoutPanel{ Dock = DockStyle.Fill, ColumnCount=2, RowCount=2, Padding = new Padding(20), BackColor = Color.FromArgb(245, 245, 250) };
             main.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             main.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            main.RowStyles.Add(new RowStyle(SizeType.Percent, 70));
-            main.RowStyles.Add(new RowStyle(SizeType.Percent, 30));
+            main.RowStyles.Add(new RowStyle(SizeType.Percent, 75));
+            main.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             var gInputs = new GroupBox{ Text="👤 Your Details", Dock=DockStyle.Fill, Font = new Font("Segoe UI", 12F, FontStyle.Bold), ForeColor = Color.FromArgb(52, 73, 94), BackColor = Color.White, Padding = new Padding(15) };
             var gCalc = new GroupBox{ Text="📊 Calculated Targets", Dock=DockStyle.Fill, Font = new Font("Segoe UI", 12F, FontStyle.Bold), ForeColor = Color.FromArgb(52, 73, 94), BackColor = Color.White, Padding = new Padding(15) };

@@ -18,6 +18,7 @@ namespace MealPlanner.WinForms.UI
             this.meal = meal;
             Text = $"🍳 Recipe - {meal.Name}";
             Width = 700; Height = 600;
+            MinimumSize = new Size(500, 450);
             BackColor = Color.FromArgb(245, 245, 250);
             StartPosition = FormStartPosition.CenterScreen;
             var split = new TableLayoutPanel{ Dock = DockStyle.Fill, ColumnCount=1, RowCount=5, Padding = new Padding(15), BackColor = Color.FromArgb(245, 245, 250) };

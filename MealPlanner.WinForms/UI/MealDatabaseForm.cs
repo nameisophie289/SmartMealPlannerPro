@@ -22,6 +22,7 @@ namespace MealPlanner.WinForms.UI
         {
             Text = "🍽️ Meal Database Manager";
             Width = 1200; Height = 700;
+            MinimumSize = new Size(800, 500);
             BackColor = Color.FromArgb(245, 245, 250);
             StartPosition = FormStartPosition.CenterScreen;
 

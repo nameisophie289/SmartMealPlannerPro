@@ -16,6 +16,7 @@ namespace MealPlanner.WinForms.UI
             this.plan = plan;
             Text = "📅 Calendar View - Drag & Drop Meals";
             Width = 1300; Height = 700;
+            MinimumSize = new Size(900, 500);
             BackColor = Color.FromArgb(245, 245, 250);
             StartPosition = FormStartPosition.CenterScreen;
             for (int i=0;i<7;i++) table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f/7f));
