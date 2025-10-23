@@ -23,6 +23,7 @@ namespace MealPlanner.WinForms.UI
 
         private string MealsPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MealPlanner", "meals.json");
         private string ProfilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MealPlanner", "profile.json");
+        private string PlanPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MealPlanner", "weeklyplan.json");
 
         private WeeklyPlan? plan;
         private UserProfile? profile;
@@ -70,6 +71,59 @@ namespace MealPlanner.WinForms.UI
             btnExport.Click += (_,__) => ExportCsv();
 
             grid.MouseDown += Grid_MouseDown;
+            
+            // Load saved plan on form load
+            Load += (_,__) => LoadSavedPlan();
+        }
+
+        private void LoadSavedPlan()
+        {
+            if (!File.Exists(PlanPath)) return;
+
+            try
+            {
+                var json = File.ReadAllText(PlanPath);
+                plan = System.Text.Json.JsonSerializer.Deserialize<WeeklyPlan>(json);
+                
+                if (plan != null && plan.Days.Count > 0)
+                {
+                    // Load profile to get target macros
+                    if (File.Exists(ProfilePath))
+                    {
+                        profile = System.Text.Json.JsonSerializer.Deserialize<UserProfile>(File.ReadAllText(ProfilePath));
+                        if (profile != null)
+                        {
+                            var (calories, macro, _, _) = NutritionCalculator.Target(profile);
+                            targetMacro = macro;
+                            targetCalories = calories;
+                        }
+                    }
+                    
+                    BindGrid();
+                }
+            }
+            catch (Exception ex)
+            {
+                // Silently fail - plan file might be corrupted, user can generate new one
+                System.Diagnostics.Debug.WriteLine($"Failed to load saved plan: {ex.Message}");
+            }
+        }
+
+        private void SavePlan()
+        {
+            if (plan == null) return;
+            
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(PlanPath)!);
+                var options = new System.Text.Json.JsonSerializerOptions { WriteIndented = true };
+                var json = System.Text.Json.JsonSerializer.Serialize(plan, options);
+                File.WriteAllText(PlanPath, json);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save plan: {ex.Message}", "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void Generate()
@@ -86,6 +140,9 @@ namespace MealPlanner.WinForms.UI
             var planner = new PlannerService(() => meals);
             plan = planner.BuildWeeklyPlan(profile, macro);
             BindGrid();
+            
+            // Auto-save the plan
+            SavePlan();
         }
 
         private void BindGrid()
@@ -113,6 +170,7 @@ namespace MealPlanner.WinForms.UI
             if (plan == null) { MessageBox.Show("Generate a week first."); return; }
             new CalendarViewForm(plan).ShowDialog();
             BindGrid();
+            SavePlan(); // Auto-save after calendar changes
         }
 
         private void CopyDay()
@@ -299,6 +357,7 @@ namespace MealPlanner.WinForms.UI
                 }
 
                 BindGrid();
+                SavePlan(); // Auto-save after copying
                 MessageBox.Show($"✅ Successfully copied {sourceDay.Meals.Count} meals from {sourceDay.Date:MMM dd} to {targetDate:MMM dd, yyyy}!", 
                     "Copy Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
